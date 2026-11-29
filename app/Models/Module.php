@@ -44,11 +44,11 @@ class Module extends Model
 
 	public function assignments()
 	{
-		return $this->hasMany(Assignment::class, 'sgn_module');
+		return $this->hasMany(Assignment::class, 'sgn_module', 'mod_ID');
 	}
 
 	public function lectures()
 	{
-		return $this->hasMany(Lecture::class, 'lct_module');
+		return $this->hasMany(Lecture::class, 'lct_module', 'mod_ID');
 	}
 }

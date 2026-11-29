@@ -62,6 +62,9 @@
         <a href="{{ route('dashboard') }}">
             Back to Dashboard
         </a>
+
+
+
         <hr>
 
         <h2>
@@ -77,11 +80,14 @@
                     <p>
                         {{ $course->crs_description }}
                     </p>
-
+                    
                     <a href="{{ route('admin.classes.modules.index', $course->crs_ID) }}">
                         Manage Modules
                     </a>
-
+                    <br>
+                    <a href="{{ route('admin.classes.users.index', $course->crs_ID) }}">
+                        Manage Users
+                    </a>
                 </div>
             @empty
             <p>No courses have been created yet</p>
