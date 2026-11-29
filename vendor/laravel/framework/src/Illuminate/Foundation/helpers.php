@@ -171,7 +171,7 @@ if (! function_exists('auth')) {
      * @param  string|null  $guard
      * @return ($guard is null ? \Illuminate\Contracts\Auth\Factory : \Illuminate\Contracts\Auth\Guard)
      */
-    function    auth($guard = null): AuthFactory|Guard
+    function auth($guard = null): AuthFactory|Guard
     {
         if (is_null($guard)) {
             return app(AuthFactory::class);

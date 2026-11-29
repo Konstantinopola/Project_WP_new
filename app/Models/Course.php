@@ -24,29 +24,29 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Course extends Model
 {
-	protected $table = 'course';
-	protected $primaryKey = 'crs_ID';
-	public $timestamps = false;
+protected $table = 'course';
+    protected $primaryKey = 'crs_ID';
+    public $timestamps = false;
 
-	protected $fillable = [
-		'crs_title',
-		'crs_description'
-	];
+    protected $fillable = [
+        'crs_title',
+        'crs_description',
+    ];
 
 	public function enrollment()
 	{
 		return $this->hasOne(Enrollment::class, 'enr_ID');
 	}
 
-	public function forum()
-	{
-		return $this->hasOne(Forum::class, 'frm_ID');
-	}
-
 	public function modules()
-	{
-		return $this->hasMany(Module::class, 'mod_course', 'crs_ID');
-	}
+    {
+        return $this->hasMany(Module::class, 'mod_course', 'crs_ID');
+    }
+
+    public function forums()
+    {
+        return $this->hasMany(Forum::class, 'frm_course', 'crs_ID');
+    }
 
 	public function users()
 	{
@@ -58,5 +58,5 @@ class Course extends Model
         'crs_ID',
         'id'
     )->withPivot('enr_ID', 'enr_date');
-}
+	}
 }
